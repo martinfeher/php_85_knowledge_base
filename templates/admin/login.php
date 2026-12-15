@@ -1,4 +1,4 @@
-<h1>Admin login</h1>
+<h1>Admin</h1>
 <?php if (!empty($error)): ?>
     <div class="error"><?= App\Http\View::e($error) ?></div>
 <?php endif; ?>

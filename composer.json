@@ -1,5 +1,5 @@
 {
-    "name": "deutsche-telekom/php-knowledge-base",
+    "name": "php-knowledge-base",
     "description": "Sample PHP 8.5 knowledge base (projects + articles) with minimal stack and admin CRUD.",
     "type": "project",
     "license": "proprietary",
