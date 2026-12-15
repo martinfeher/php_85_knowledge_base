@@ -7,7 +7,7 @@ Small **projects + articles** site with a **minimal admin CRUD** area. No framew
 ```bash
 cd php_85_knowledge_base
 composer install
-cp config/.env.example config/.env
+cp .env.example .env
 php bin/console db:migrate
 php bin/console db:seed
 php -S localhost:8080 -t public
@@ -18,14 +18,15 @@ Open [http://localhost:8080](http://localhost:8080).
 ### Admin
 
 - URL: `/admin`
-- Default password: **`admin`** (matches `ADMIN_PASSWORD_HASH` in `config/.env.example`)
+- Default password: **`admin`** (matches `ADMIN_PASSWORD_HASH` in `.env.example`)
 - Generate a new hash: `php -r 'echo password_hash("your-password", PASSWORD_BCRYPT), PHP_EOL;'`
 
 ## Layout
 
 ```
 public/       Web entry
-config/       routes.php, services.php, .env
+config/       routes.php, services.php
+.env          Local settings (see .env.example)
 database/     Per-driver schema + seed (sqlite/, mysql/, pgsql/)
 src/          Domain, Application, Http, Infrastructure, Kernel
 templates/    layouts, public pages, admin forms
@@ -36,7 +37,7 @@ tests/        Unit, Integration, Functional
 
 - Public: home, project index/detail, published articles only
 - Admin: session login, CSRF on POST, create/edit projects and articles (publish toggle)
-- SQLite by default (`var/knowledge.db`); switch to MySQL or PostgreSQL via `DB_DRIVER` in `config/.env`
+- SQLite by default (`var/knowledge.db`); switch to MySQL or PostgreSQL via `DB_DRIVER` in `.env`
 
 ### Database drivers
 

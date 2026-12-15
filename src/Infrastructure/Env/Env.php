@@ -8,7 +8,7 @@ final class Env
 {
     public static function load(string $dir): void
     {
-        $path = $dir . '/config/.env';
+        $path = $dir . '/.env';
         if (!is_file($path)) {
             return;
         }

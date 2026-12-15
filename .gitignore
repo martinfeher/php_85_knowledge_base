@@ -3,7 +3,8 @@
 /.phpunit.result.cache
 composer.phar
 /var/
-/config/.env
+
+.env
 
 .history/
 .DS_Store

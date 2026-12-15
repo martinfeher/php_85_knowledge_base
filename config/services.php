@@ -202,6 +202,9 @@ return [
         );
     },
 
+
+
+    // Middleware 
     Router::class => static function (ContainerInterface $c): Router {
         /** @var list<array{0: string, 1: string, 2: mixed}> $routes */
         $routes = require dirname(__DIR__) . '/config/routes.php';
