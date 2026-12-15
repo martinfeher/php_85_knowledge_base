@@ -9,6 +9,7 @@ use App\Http\Response;
 use App\Http\View;
 use App\Infrastructure\Security\AdminAuthenticator;
 use App\Infrastructure\Security\CsrfTokenManager;
+use App\Logging\LoggerInterface;
 
 final readonly class LoginController
 {
@@ -16,6 +17,7 @@ final readonly class LoginController
         private View $view,
         private AdminAuthenticator $auth,
         private CsrfTokenManager $csrf,
+        private LoggerInterface $logger,
     ) {
     }
 
@@ -47,6 +49,10 @@ final readonly class LoginController
         if ($this->auth->attempt($password)) {
             return Response::redirect('/admin');
         }
+
+        $this->logger->warning('Admin login failed', [
+            'path' => $request->path,
+        ]);
 
         $html = $this->view->page('admin/login', [
             'csrf' => $this->csrf->token(),

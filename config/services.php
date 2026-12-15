@@ -23,12 +23,15 @@ use App\Http\Controller\ProjectController;
 use App\Http\Middleware\AdminAuthMiddleware;
 use App\Http\Middleware\CsrfMiddleware;
 use App\Http\Middleware\ErrorHandlerMiddleware;
+use App\Http\Middleware\RequestLoggingMiddleware;
 use App\Http\Middleware\SessionMiddleware;
 use App\Http\Router;
 use App\Http\View;
 use App\Infrastructure\Database\DatabaseConfig;
 use App\Infrastructure\Database\PdoConnectionFactory;
 use App\Infrastructure\Database\SqlDialect;
+use App\Infrastructure\Logging\LoggingConfig;
+use App\Infrastructure\Logging\NullLogger;
 use App\Infrastructure\Logging\StreamLogger;
 use App\Infrastructure\Persistence\PdoArticleRepository;
 use App\Infrastructure\Persistence\PdoProjectRepository;
@@ -56,7 +59,27 @@ return [
         return new SqlDialect($config->driver);
     },
 
-    LoggerInterface::class => static fn (): LoggerInterface => new StreamLogger(),
+    'logging.config' => static function (ContainerInterface $c): LoggingConfig {
+        $projectDir = $c->get('project.dir');
+        if (!is_string($projectDir)) {
+            throw new \RuntimeException('project.dir must be a string.');
+        }
+
+        return LoggingConfig::fromEnv($_ENV, $projectDir);
+    },
+
+    LoggerInterface::class => static function (ContainerInterface $c): LoggerInterface {
+        $config = $c->get('logging.config');
+        if (!$config instanceof LoggingConfig) {
+            throw new \RuntimeException('logging.config must be LoggingConfig.');
+        }
+
+        if (!$config->enabled) {
+            return new NullLogger();
+        }
+
+        return new StreamLogger($config);
+    },
 
     View::class => static function (ContainerInterface $c): View {
         $projectDir = $c->get('project.dir');
@@ -151,6 +174,7 @@ return [
         $c->get(View::class),
         $c->get(AdminAuthenticator::class),
         $c->get(CsrfTokenManager::class),
+        $c->get(LoggerInterface::class),
     ),
 
     LogoutController::class => static fn (ContainerInterface $c): LogoutController => new LogoutController(
@@ -202,6 +226,10 @@ return [
         );
     },
 
+    RequestLoggingMiddleware::class => static fn (ContainerInterface $c): RequestLoggingMiddleware => new RequestLoggingMiddleware(
+        $c->get(LoggerInterface::class),
+    ),
+
 
 
     // Middleware 
@@ -218,6 +246,7 @@ return [
                 $c->get(AdminAuthMiddleware::class),
                 $c->get(CsrfMiddleware::class),
                 $c->get(ErrorHandlerMiddleware::class),
+                $c->get(RequestLoggingMiddleware::class),
             ],
         );
     },

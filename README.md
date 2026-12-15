@@ -38,6 +38,7 @@ tests/        Unit, Integration, Functional
 - Public: home, project index/detail, published articles only
 - Admin: session login, CSRF on POST, create/edit projects and articles (publish toggle)
 - SQLite by default (`var/knowledge.db`); switch to MySQL or PostgreSQL via `DB_DRIVER` in `.env`
+- Structured logging to `var/log/app.log` (see `LOG_LEVEL`, `LOG_PATH`, `LOG_DISABLED` in `.env.example`)
 
 ### Database drivers
 

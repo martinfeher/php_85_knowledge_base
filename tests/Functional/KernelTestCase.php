@@ -19,6 +19,7 @@ abstract class KernelTestCase extends TestCase
         $projectDir = dirname(__DIR__, 2);
         $_ENV['DB_DRIVER'] = 'sqlite';
         $_ENV['DB_PATH'] = ':memory:';
+        $_ENV['LOG_DISABLED'] = '1';
 
         $this->kernel = Kernel::boot($projectDir);
 
