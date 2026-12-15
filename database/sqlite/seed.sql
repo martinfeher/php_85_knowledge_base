@@ -1,3 +1,6 @@
+INSERT INTO admin_users (id, username, password_hash, created_at) VALUES
+    ('u11111111111111111111111111111111', 'admin', '$2y$12$cwMAd8W8u5OKeBsQK3AP1OmdHV4ytgrlzu2NixvC2g1JJxlM3/jeO', '2025-01-01 00:00:00');
+
 INSERT INTO projects (id, slug, title, summary, body, created_at, updated_at) VALUES
     ('p11111111111111111111111111111111', 'internal-wiki', 'Internal wiki', 'Team documentation and runbooks.', 'This project collects operational guides for our PHP services.', '2025-01-10 09:00:00', '2025-01-10 09:00:00'),
     ('p22222222222222222222222222222222', 'sample-api', 'Sample API', 'Reference REST API built without a framework.', 'Endpoints, deployment notes, and troubleshooting for the sample API.', '2025-02-01 12:00:00', '2025-02-01 12:00:00');

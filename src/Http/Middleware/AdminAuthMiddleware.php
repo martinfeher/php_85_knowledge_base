@@ -21,7 +21,7 @@ final readonly class AdminAuthMiddleware implements MiddlewareInterface
             return $next($request);
         }
 
-        if ($request->path === '/admin/login') {
+        if ($request->path === '/admin/login' || $request->path === '/admin/register') {
             return $next($request);
         }
 

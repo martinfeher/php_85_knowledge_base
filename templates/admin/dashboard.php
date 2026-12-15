@@ -9,6 +9,6 @@
     <li><a href="/admin/articles">Manage articles</a></li>
 </ul>
 <form method="post" action="/admin/logout" style="margin-top: 2rem;">
-    <?php require dirname(__DIR__, 2) . '/partials/csrf.php'; ?>
+    <?php require dirname(__DIR__) . '/partials/csrf.php'; ?>
     <button class="btn" type="submit">Sign out</button>
 </form>

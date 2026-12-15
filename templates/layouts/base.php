@@ -87,6 +87,15 @@
             border-radius: 6px;
             margin-top: 1rem;
         }
+        .field-error {
+            color: #b91c1c;
+            font-size: 0.85rem;
+            margin: 0.25rem 0 0;
+            font-weight: 400;
+        }
+        input[aria-invalid=true], textarea[aria-invalid=true], select[aria-invalid=true] {
+            border-color: #f87171;
+        }
         .badge {
             display: inline-block;
             font-size: 0.75rem;
@@ -96,6 +105,19 @@
             color: #374151;
         }
         .badge-published { background: #dcfce7; color: #166534; }
+        .auth-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+        @media (min-width: 40rem) {
+            .auth-grid { grid-template-columns: 1fr 1fr; }
+        }
+        .auth-grid .card h2 {
+            font-size: 1.15rem;
+            margin: 0 0 0.75rem;
+        }
+        .auth-grid form label:first-of-type { margin-top: 0; }
     </style>
 </head>
 <body>

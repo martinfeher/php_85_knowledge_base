@@ -17,9 +17,13 @@ Open [http://localhost:8080](http://localhost:8080).
 
 ### Admin
 
-- URL: `/admin`
-- Default password: **`admin`** (matches `ADMIN_PASSWORD_HASH` in `.env.example`)
-- Generate a new hash: `php -r 'echo password_hash("your-password", PASSWORD_BCRYPT), PHP_EOL;'`
+- URL: `/admin` (redirects to `/admin/login` when not signed in)
+- Sign in at `/admin/login` with **username + password**, or register a new account on the same page
+- Seeded account after `db:seed`: username **`admin`**, password **`admin`**
+- `ADMIN_PASSWORD_HASH` in `.env` is an optional fallback when the password matches that hash (legacy single-password login); primary auth uses the `admin_users` table
+- Generate a bcrypt hash: `php -r 'echo password_hash("your-password", PASSWORD_BCRYPT), PHP_EOL;'`
+
+If you already have a database from before `admin_users` existed, run `php bin/console db:migrate` again, then apply the admin user row from `database/<driver>/seed.sql` or register via the UI.
 
 ## Layout
 

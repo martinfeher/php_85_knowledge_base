@@ -13,7 +13,37 @@ final readonly class SaveArticleHandler
     public function __construct(
         private ArticleRepository $articles,
         private UniqueSlugAllocator $slugs,
+        private ArticleFormValidator $formValidator,
     ) {
+    }
+
+    public function createFromInput(ArticleFormInput $input): Article
+    {
+        $status = $this->formValidator->validate($input);
+
+        return $this->create(
+            title: trim($input->title),
+            summary: trim($input->summary),
+            body: trim($input->content),
+            projectId: $input->projectId,
+            publish: $status->isPublished(),
+            slug: $input->slug,
+        );
+    }
+
+    public function updateFromInput(string $id, ArticleFormInput $input): Article
+    {
+        $status = $this->formValidator->validate($input);
+
+        return $this->update(
+            id: $id,
+            title: trim($input->title),
+            summary: trim($input->summary),
+            body: trim($input->content),
+            projectId: $input->projectId,
+            publish: $status->isPublished(),
+            slug: $input->slug,
+        );
     }
 
     public function create(

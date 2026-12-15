@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Application\Admin\AdminUserRepository;
+use App\Application\Admin\RegisterAdminUserHandler;
+use App\Application\Admin\RegisterFormValidator;
+use App\Application\Article\ArticleFormValidator;
 use App\Application\Article\ArticleRepository;
 use App\Application\Article\ListArticlesHandler;
 use App\Application\Article\SaveArticleHandler;
@@ -16,6 +20,7 @@ use App\Http\Controller\Admin\ArticleAdminController;
 use App\Http\Controller\Admin\DashboardController;
 use App\Http\Controller\Admin\LoginController;
 use App\Http\Controller\Admin\LogoutController;
+use App\Http\Controller\Admin\RegisterController;
 use App\Http\Controller\Admin\ProjectAdminController;
 use App\Http\Controller\ArticleController;
 use App\Http\Controller\HomeController;
@@ -33,6 +38,7 @@ use App\Infrastructure\Database\SqlDialect;
 use App\Infrastructure\Logging\LoggingConfig;
 use App\Infrastructure\Logging\NullLogger;
 use App\Infrastructure\Logging\StreamLogger;
+use App\Infrastructure\Persistence\PdoAdminUserRepository;
 use App\Infrastructure\Persistence\PdoArticleRepository;
 use App\Infrastructure\Persistence\PdoProjectRepository;
 use App\Infrastructure\Security\AdminAuthenticator;
@@ -104,9 +110,22 @@ return [
 
         return new AdminAuthenticator(
             $c->get(SessionManager::class),
+            $c->get(AdminUserRepository::class),
             $hash,
         );
     },
+
+    AdminUserRepository::class => static fn (ContainerInterface $c): AdminUserRepository => new PdoAdminUserRepository(
+        $c->get('database.pdo'),
+        $c->get('database.sql'),
+    ),
+
+    RegisterFormValidator::class => static fn (): RegisterFormValidator => new RegisterFormValidator(),
+
+    RegisterAdminUserHandler::class => static fn (ContainerInterface $c): RegisterAdminUserHandler => new RegisterAdminUserHandler(
+        $c->get(AdminUserRepository::class),
+        $c->get(RegisterFormValidator::class),
+    ),
 
     UniqueSlugAllocator::class => static fn (): UniqueSlugAllocator => new UniqueSlugAllocator(),
 
@@ -141,9 +160,12 @@ return [
         $c->get(ArticleRepository::class),
     ),
 
+    ArticleFormValidator::class => static fn (): ArticleFormValidator => new ArticleFormValidator(),
+
     SaveArticleHandler::class => static fn (ContainerInterface $c): SaveArticleHandler => new SaveArticleHandler(
         $c->get(ArticleRepository::class),
         $c->get(UniqueSlugAllocator::class),
+        $c->get(ArticleFormValidator::class),
     ),
 
     DashboardHandler::class => static fn (ContainerInterface $c): DashboardHandler => new DashboardHandler(
@@ -175,6 +197,13 @@ return [
         $c->get(AdminAuthenticator::class),
         $c->get(CsrfTokenManager::class),
         $c->get(LoggerInterface::class),
+    ),
+
+    RegisterController::class => static fn (ContainerInterface $c): RegisterController => new RegisterController(
+        $c->get(View::class),
+        $c->get(RegisterAdminUserHandler::class),
+        $c->get(AdminAuthenticator::class),
+        $c->get(CsrfTokenManager::class),
     ),
 
     LogoutController::class => static fn (ContainerInterface $c): LogoutController => new LogoutController(

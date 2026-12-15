@@ -6,6 +6,7 @@ use App\Http\Controller\Admin\ArticleAdminController;
 use App\Http\Controller\Admin\DashboardController;
 use App\Http\Controller\Admin\LoginController;
 use App\Http\Controller\Admin\LogoutController;
+use App\Http\Controller\Admin\RegisterController;
 use App\Http\Controller\Admin\ProjectAdminController;
 use App\Http\Controller\ArticleController;
 use App\Http\Controller\HomeController;
@@ -20,6 +21,7 @@ return [
 
     ['GET', '/admin/login', [LoginController::class, 'show']],
     ['POST', '/admin/login', [LoginController::class, 'submit']],
+    ['POST', '/admin/register', [RegisterController::class, 'submit']],
     ['POST', '/admin/logout', [LogoutController::class, 'submit']],
     ['GET', '/admin', [DashboardController::class, 'index']],
 

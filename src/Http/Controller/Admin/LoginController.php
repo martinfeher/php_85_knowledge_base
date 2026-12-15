@@ -30,12 +30,7 @@ final readonly class LoginController
             return Response::redirect('/admin');
         }
 
-        $html = $this->view->page('admin/login', [
-            'csrf' => $this->csrf->token(),
-            'error' => null,
-        ], 'Admin login');
-
-        return Response::html($html);
+        return $this->authPage();
     }
 
     /**
@@ -44,21 +39,46 @@ final readonly class LoginController
     public function submit(Request $request, array $routeParams = []): Response
     {
         $form = $request->form();
+        $username = $form['username'] ?? '';
         $password = $form['password'] ?? '';
 
-        if ($this->auth->attempt($password)) {
+        if ($this->auth->attempt($username, $password)) {
             return Response::redirect('/admin');
         }
 
         $this->logger->warning('Admin login failed', [
             'path' => $request->path,
+            'username' => strtolower(trim($username)),
         ]);
 
+        return $this->authPage(
+            loginError: 'Invalid username or password.',
+            loginUsername: $username,
+            status: 401,
+        );
+    }
+
+    /**
+     * @param array<string, string> $registerErrors
+     * @param array<string, string> $registerForm
+     */
+    private function authPage(
+        ?string $loginError = null,
+        ?string $registerError = null,
+        array $registerErrors = [],
+        array $registerForm = [],
+        string $loginUsername = '',
+        int $status = 200,
+    ): Response {
         $html = $this->view->page('admin/login', [
             'csrf' => $this->csrf->token(),
-            'error' => 'Invalid password.',
-        ], 'Admin login');
+            'loginError' => $loginError,
+            'registerError' => $registerError,
+            'registerErrors' => $registerErrors,
+            'registerForm' => $registerForm,
+            'loginUsername' => $loginUsername,
+        ], 'Admin — sign in');
 
-        return Response::html($html, 401);
+        return Response::html($html, $status);
     }
 }

@@ -39,6 +39,6 @@ abstract class KernelTestCase extends TestCase
     protected function loginAsAdmin(): void
     {
         $auth = $this->kernel->container()->get(AdminAuthenticator::class);
-        self::assertTrue($auth->attempt('admin'));
+        self::assertTrue($auth->attempt('admin', 'admin'));
     }
 }

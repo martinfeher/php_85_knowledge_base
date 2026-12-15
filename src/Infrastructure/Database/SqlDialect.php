@@ -57,6 +57,22 @@ final readonly class SqlDialect
         };
     }
 
+    public function adminUsersUpsertSuffix(): string
+    {
+        return match ($this->driver) {
+            DatabaseDriver::Sqlite, DatabaseDriver::Pgsql => <<<'SQL'
+                ON CONFLICT(id) DO UPDATE SET
+                    username = excluded.username,
+                    password_hash = excluded.password_hash
+                SQL,
+            DatabaseDriver::Mysql => <<<'SQL'
+                ON DUPLICATE KEY UPDATE
+                    username = VALUES(username),
+                    password_hash = VALUES(password_hash)
+                SQL,
+        };
+    }
+
     public function articlesUpsertSuffix(): string
     {
         return match ($this->driver) {
