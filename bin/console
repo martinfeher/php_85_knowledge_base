@@ -1,0 +1,43 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use App\Infrastructure\Database\DatabaseConfig;
+use App\Infrastructure\Database\PdoConnectionFactory;
+use App\Infrastructure\Database\SqlDialect;
+use App\Infrastructure\Database\SqlRunner;
+use App\Infrastructure\Env\Env;
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+$projectDir = dirname(__DIR__);
+Env::load($projectDir);
+
+$command = $argv[1] ?? '';
+if ($command === '') {
+    echo "Usage:\n";
+    echo "  php bin/console db:migrate\n";
+    echo "  php bin/console db:seed\n";
+    exit(1);
+}
+
+$config = DatabaseConfig::fromEnv($_ENV);
+$pdo = (new PdoConnectionFactory())->create($config);
+$runner = new SqlRunner();
+$dialect = new SqlDialect($config->driver);
+
+if ($command === 'db:migrate') {
+    $runner->executeFile($pdo, $dialect->schemaPath($projectDir));
+    echo sprintf("Schema applied (%s).\n", $config->driver->value);
+    exit(0);
+}
+
+if ($command === 'db:seed') {
+    $runner->executeFile($pdo, $dialect->seedPath($projectDir));
+    echo sprintf("Seed data inserted (%s).\n", $config->driver->value);
+    exit(0);
+}
+
+fwrite(STDERR, "Unknown command: {$command}\n");
+exit(1);

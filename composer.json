@@ -1,0 +1,26 @@
+{
+    "name": "deutsche-telekom/php-knowledge-base",
+    "description": "Sample PHP 8.5 knowledge base (projects + articles) with minimal stack and admin CRUD.",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.5"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {}
+    }
+}

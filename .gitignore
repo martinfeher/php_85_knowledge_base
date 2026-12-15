@@ -1,0 +1,9 @@
+/vendor/
+/.phpunit.cache/
+/.phpunit.result.cache
+composer.phar
+/var/
+/config/.env
+
+.history/
+.DS_Store

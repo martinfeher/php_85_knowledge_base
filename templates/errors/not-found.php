@@ -1,0 +1,3 @@
+<h1>Not found</h1>
+<p class="muted"><?= App\Http\View::e($message ?? 'The page you requested does not exist.') ?></p>
+<p><a href="/">Go home</a></p>

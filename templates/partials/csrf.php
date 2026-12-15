@@ -1,0 +1,1 @@
+<input type="hidden" name="_csrf" value="<?= App\Http\View::e($csrf ?? '') ?>">
